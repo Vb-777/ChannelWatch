@@ -1,0 +1,253 @@
+<!doctype html><html><head><meta charset=utf-8><title>ChannelWatch evaluation</title>
+<style>body{font:14px/1.45 system-ui,sans-serif;margin:24px auto;max-width:1150px;color:#1b1f24;padding:0 16px}
+h1{font-size:22px}h2{margin-top:36px;border-bottom:1px solid #ddd;padding-bottom:4px}.meta{color:#555}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.kpi{border:1px solid #e3e3e3;border-radius:8px;padding:10px}.v{font-size:20px;font-weight:600}.k{color:#555;font-size:12px}
+table{border-collapse:collapse;width:100%;margin:8px 0 18px;font-size:13px}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid #eee}
+th{background:#f6f7f8}tr.bad td{background:#fdecec}</style></head><body>
+<h1>ChannelWatch: injected-incident evaluation</h1><h2>resolver: rule</h2><p class=meta>24 scenarios, 2.0 programme hours, 96 injected faults, 67 hard negatives</p><div class=kpis>
+<div class=kpi><div class=v>100%</div><div class=k>Recall</div></div>
+<div class=kpi><div class=v>100%</div><div class=k>Precision</div></div>
+<div class=kpi><div class=v>0.00</div><div class=k>False alarms / hour</div></div>
+<div class=kpi><div class=v>0 / 67</div><div class=k>Hard negatives alarmed</div></div>
+<div class=kpi><div class=v>100%</div><div class=k>Correct action sequence</div></div>
+<div class=kpi><div class=v>2 s</div><div class=k>Median time to detect</div></div>
+<div class=kpi><div class=v>352 s vs 1580 s unfixed</div><div class=k>Viewer impact, auto-fixed faults</div></div>
+</div><h3>By fault type</h3><table><tr><th>fault</th><th>n</th><th>detected</th><th>correct action</th><th>median TTD</th></tr>
+<tr><td>black</td><td>20</td><td>20</td><td>20</td><td>2.0 s</td></tr>
+<tr><td>freeze</td><td>24</td><td>24</td><td>24</td><td>2.0 s</td></tr>
+<tr><td>silence</td><td>14</td><td>14</td><td>14</td><td>2.0 s</td></tr>
+<tr><td>stall</td><td>24</td><td>24</td><td>24</td><td>4.0 s</td></tr>
+<tr><td>missing_ad</td><td>14</td><td>14</td><td>14</td><td>4.0 s</td></tr>
+</table>
+<h3>Cost and latency per agent action</h3><table><tr><th>resolve pass ending in</th><th>n</th><th>p50 ms</th><th>p95 ms</th><th>model calls / pass</th><th>tokens in / out per pass</th><th>cost / pass (USD)</th></tr>
+<tr><td>escalate_to_human</td><td>19</td><td>12</td><td>20</td><td>0.0</td><td>0 / 0</td><td>0.0000</td></tr>
+<tr><td>restart_encoder</td><td>38</td><td>11</td><td>24</td><td>0.0</td><td>0 / 0</td><td>0.0000</td></tr>
+<tr><td>switch_to_backup</td><td>44</td><td>10</td><td>18</td><td>0.0</td><td>0 / 0</td><td>0.0000</td></tr>
+</table><h3>MCP tool latency</h3><table><tr><th>tool</th><th>calls</th><th>p50 ms</th><th>p95 ms</th></tr>
+<tr><td>escalate_to_human</td><td>19</td><td>3.1</td><td>6.6</td></tr>
+<tr><td>get_incident</td><td>101</td><td>3.5</td><td>9.6</td></tr>
+<tr><td>restart_encoder</td><td>38</td><td>3.7</td><td>7.3</td></tr>
+<tr><td>submit_report</td><td>101</td><td>2.5</td><td>4.6</td></tr>
+<tr><td>switch_to_backup</td><td>44</td><td>3.6</td><td>5.3</td></tr>
+</table><h3>Incident log</h3><table><tr><th>scenario</th><th>fault</th><th>start</th><th>detected after</th><th>actions</th><th>expected</th><th>status</th><th>impact s</th><th>report: root cause</th></tr>
+<tr><td>scn100</td><td>freeze</td><td>26</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn100</td><td>stall</td><td>106</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn100</td><td>freeze</td><td>190</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn100</td><td>stall</td><td>236</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn101</td><td>freeze</td><td>42</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn101</td><td>black</td><td>80</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn101</td><td>silence</td><td>118</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn101</td><td>stall</td><td>234</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn102</td><td>freeze</td><td>64</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn102</td><td>silence</td><td>148</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn102</td><td>freeze</td><td>210</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn102</td><td>missing_ad</td><td>270</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn103</td><td>black</td><td>56</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn103</td><td>freeze</td><td>80</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn103</td><td>stall</td><td>106</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn103</td><td>black</td><td>178</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn104</td><td>missing_ad</td><td>90</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn104</td><td>freeze</td><td>120</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn104</td><td>stall</td><td>144</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn104</td><td>freeze</td><td>246</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn105</td><td>black</td><td>78</td><td>2 s</td><td>switch_to_backup, escalate_to_human</td><td>switch_to_backup, escalate_to_human</td><td>escalated</td><td>12</td><td>black persists after switch_to_backup</td></tr>
+<tr><td>scn105</td><td>black</td><td>126</td><td>2 s</td><td>switch_to_backup, escalate_to_human</td><td>switch_to_backup, escalate_to_human</td><td>escalated</td><td>20</td><td>black persists after switch_to_backup</td></tr>
+<tr><td>scn105</td><td>silence</td><td>180</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn105</td><td>missing_ad</td><td>270</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn106</td><td>black</td><td>72</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn106</td><td>black</td><td>150</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn106</td><td>stall</td><td>206</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn106</td><td>stall</td><td>248</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn107</td><td>freeze</td><td>36</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn107</td><td>stall</td><td>118</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn107</td><td>silence</td><td>154</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn107</td><td>stall</td><td>214</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn108</td><td>missing_ad</td><td>30</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn108</td><td>black</td><td>86</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn108</td><td>stall</td><td>156</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn108</td><td>silence</td><td>226</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn109</td><td>missing_ad</td><td>30</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn109</td><td>freeze</td><td>50</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn109</td><td>stall</td><td>138</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn109</td><td>stall</td><td>168</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn110</td><td>stall</td><td>24</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn110</td><td>stall</td><td>90</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn110</td><td>freeze</td><td>188</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn110</td><td>stall</td><td>216</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn111</td><td>freeze</td><td>44</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn111</td><td>stall</td><td>122</td><td>4 s</td><td>switch_to_backup, escalate_to_human</td><td>switch_to_backup, escalate_to_human</td><td>escalated</td><td>40</td><td>stall persists after switch_to_backup</td></tr>
+<tr><td>scn111</td><td>silence</td><td>218</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn111</td><td>missing_ad</td><td>270</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn112</td><td>stall</td><td>78</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn112</td><td>stall</td><td>140</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn112</td><td>silence</td><td>202</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn112</td><td>stall</td><td>262</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn113</td><td>silence</td><td>50</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn113</td><td>missing_ad</td><td>90</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn113</td><td>black</td><td>106</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn113</td><td>stall</td><td>224</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn114</td><td>freeze</td><td>40</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn114</td><td>silence</td><td>182</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn114</td><td>freeze</td><td>226</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn114</td><td>black</td><td>266</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn115</td><td>freeze</td><td>22</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn115</td><td>black</td><td>140</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn115</td><td>black</td><td>174</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn115</td><td>missing_ad</td><td>270</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn116</td><td>black</td><td>34</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn116</td><td>freeze</td><td>142</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn116</td><td>missing_ad</td><td>210</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn116</td><td>black</td><td>258</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn117</td><td>freeze</td><td>36</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn117</td><td>missing_ad</td><td>90</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn117</td><td>freeze</td><td>170</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn117</td><td>freeze</td><td>240</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn118</td><td>missing_ad</td><td>30</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn118</td><td>silence</td><td>46</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn118</td><td>black</td><td>174</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn118</td><td>silence</td><td>268</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn119</td><td>freeze</td><td>44</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn119</td><td>stall</td><td>90</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn119</td><td>black</td><td>184</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn119</td><td>missing_ad</td><td>210</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn120</td><td>freeze</td><td>24</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn120</td><td>missing_ad</td><td>90</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn120</td><td>stall</td><td>196</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn120</td><td>black</td><td>244</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn121</td><td>stall</td><td>56</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn121</td><td>black</td><td>142</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn121</td><td>freeze</td><td>170</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn121</td><td>freeze</td><td>250</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn122</td><td>black</td><td>10</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn122</td><td>freeze</td><td>68</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn122</td><td>silence</td><td>170</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn122</td><td>silence</td><td>250</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn123</td><td>missing_ad</td><td>30</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn123</td><td>silence</td><td>80</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn123</td><td>stall</td><td>120</td><td>4 s</td><td>switch_to_backup, escalate_to_human</td><td>switch_to_backup, escalate_to_human</td><td>escalated</td><td>20</td><td>stall persists after switch_to_backup</td></tr>
+<tr><td>scn123</td><td>black</td><td>156</td><td>2 s</td><td>switch_to_backup, escalate_to_human</td><td>switch_to_backup, escalate_to_human</td><td>escalated</td><td>40</td><td>black persists after switch_to_backup</td></tr>
+</table>
+<h2>resolver: scripted</h2><p class=meta><b>Stand-in model:</b> the provider-neutral tool-use loop ran against an offline scripted double, so token counts are deterministic estimates (characters / 4).</p><p class=meta>24 scenarios, 2.0 programme hours, 96 injected faults, 67 hard negatives</p><div class=kpis>
+<div class=kpi><div class=v>100%</div><div class=k>Recall</div></div>
+<div class=kpi><div class=v>100%</div><div class=k>Precision</div></div>
+<div class=kpi><div class=v>0.00</div><div class=k>False alarms / hour</div></div>
+<div class=kpi><div class=v>0 / 67</div><div class=k>Hard negatives alarmed</div></div>
+<div class=kpi><div class=v>100%</div><div class=k>Correct action sequence</div></div>
+<div class=kpi><div class=v>2 s</div><div class=k>Median time to detect</div></div>
+<div class=kpi><div class=v>352 s vs 1580 s unfixed</div><div class=k>Viewer impact, auto-fixed faults</div></div>
+</div><h3>By fault type</h3><table><tr><th>fault</th><th>n</th><th>detected</th><th>correct action</th><th>median TTD</th></tr>
+<tr><td>black</td><td>20</td><td>20</td><td>20</td><td>2.0 s</td></tr>
+<tr><td>freeze</td><td>24</td><td>24</td><td>24</td><td>2.0 s</td></tr>
+<tr><td>silence</td><td>14</td><td>14</td><td>14</td><td>2.0 s</td></tr>
+<tr><td>stall</td><td>24</td><td>24</td><td>24</td><td>4.0 s</td></tr>
+<tr><td>missing_ad</td><td>14</td><td>14</td><td>14</td><td>4.0 s</td></tr>
+</table>
+<h3>Cost and latency per agent action</h3><table><tr><th>resolve pass ending in</th><th>n</th><th>p50 ms</th><th>p95 ms</th><th>model calls / pass</th><th>tokens in / out per pass</th><th>cost / pass (USD)</th></tr>
+<tr><td>escalate_to_human</td><td>19</td><td>13</td><td>36</td><td>3.0</td><td>3973 / 240</td><td>0.0155</td></tr>
+<tr><td>restart_encoder</td><td>38</td><td>14</td><td>22</td><td>3.0</td><td>4046 / 185</td><td>0.0149</td></tr>
+<tr><td>switch_to_backup</td><td>44</td><td>12</td><td>23</td><td>3.0</td><td>4044 / 194</td><td>0.0150</td></tr>
+</table><h3>MCP tool latency</h3><table><tr><th>tool</th><th>calls</th><th>p50 ms</th><th>p95 ms</th></tr>
+<tr><td>escalate_to_human</td><td>19</td><td>3.4</td><td>8.8</td></tr>
+<tr><td>get_incident</td><td>101</td><td>3.9</td><td>9.3</td></tr>
+<tr><td>restart_encoder</td><td>38</td><td>4.0</td><td>5.8</td></tr>
+<tr><td>submit_report</td><td>101</td><td>2.8</td><td>4.6</td></tr>
+<tr><td>switch_to_backup</td><td>44</td><td>3.9</td><td>7.1</td></tr>
+</table><h3>Incident log</h3><table><tr><th>scenario</th><th>fault</th><th>start</th><th>detected after</th><th>actions</th><th>expected</th><th>status</th><th>impact s</th><th>report: root cause</th></tr>
+<tr><td>scn100</td><td>freeze</td><td>26</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn100</td><td>stall</td><td>106</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn100</td><td>freeze</td><td>190</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn100</td><td>stall</td><td>236</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn101</td><td>freeze</td><td>42</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn101</td><td>black</td><td>80</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn101</td><td>silence</td><td>118</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn101</td><td>stall</td><td>234</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn102</td><td>freeze</td><td>64</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn102</td><td>silence</td><td>148</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn102</td><td>freeze</td><td>210</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn102</td><td>missing_ad</td><td>270</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn103</td><td>black</td><td>56</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn103</td><td>freeze</td><td>80</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn103</td><td>stall</td><td>106</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn103</td><td>black</td><td>178</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn104</td><td>missing_ad</td><td>90</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn104</td><td>freeze</td><td>120</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn104</td><td>stall</td><td>144</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn104</td><td>freeze</td><td>246</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn105</td><td>black</td><td>78</td><td>2 s</td><td>switch_to_backup, escalate_to_human</td><td>switch_to_backup, escalate_to_human</td><td>escalated</td><td>12</td><td>black persists after switch_to_backup</td></tr>
+<tr><td>scn105</td><td>black</td><td>126</td><td>2 s</td><td>switch_to_backup, escalate_to_human</td><td>switch_to_backup, escalate_to_human</td><td>escalated</td><td>20</td><td>black persists after switch_to_backup</td></tr>
+<tr><td>scn105</td><td>silence</td><td>180</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn105</td><td>missing_ad</td><td>270</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn106</td><td>black</td><td>72</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn106</td><td>black</td><td>150</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn106</td><td>stall</td><td>206</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn106</td><td>stall</td><td>248</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn107</td><td>freeze</td><td>36</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn107</td><td>stall</td><td>118</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn107</td><td>silence</td><td>154</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn107</td><td>stall</td><td>214</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn108</td><td>missing_ad</td><td>30</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn108</td><td>black</td><td>86</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn108</td><td>stall</td><td>156</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn108</td><td>silence</td><td>226</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn109</td><td>missing_ad</td><td>30</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn109</td><td>freeze</td><td>50</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn109</td><td>stall</td><td>138</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn109</td><td>stall</td><td>168</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn110</td><td>stall</td><td>24</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn110</td><td>stall</td><td>90</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn110</td><td>freeze</td><td>188</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn110</td><td>stall</td><td>216</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn111</td><td>freeze</td><td>44</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn111</td><td>stall</td><td>122</td><td>4 s</td><td>switch_to_backup, escalate_to_human</td><td>switch_to_backup, escalate_to_human</td><td>escalated</td><td>40</td><td>stall persists after switch_to_backup</td></tr>
+<tr><td>scn111</td><td>silence</td><td>218</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn111</td><td>missing_ad</td><td>270</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn112</td><td>stall</td><td>78</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn112</td><td>stall</td><td>140</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn112</td><td>silence</td><td>202</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn112</td><td>stall</td><td>262</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn113</td><td>silence</td><td>50</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn113</td><td>missing_ad</td><td>90</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn113</td><td>black</td><td>106</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn113</td><td>stall</td><td>224</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn114</td><td>freeze</td><td>40</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn114</td><td>silence</td><td>182</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn114</td><td>freeze</td><td>226</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn114</td><td>black</td><td>266</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn115</td><td>freeze</td><td>22</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn115</td><td>black</td><td>140</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn115</td><td>black</td><td>174</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn115</td><td>missing_ad</td><td>270</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn116</td><td>black</td><td>34</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn116</td><td>freeze</td><td>142</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn116</td><td>missing_ad</td><td>210</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn116</td><td>black</td><td>258</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn117</td><td>freeze</td><td>36</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn117</td><td>missing_ad</td><td>90</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn117</td><td>freeze</td><td>170</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn117</td><td>freeze</td><td>240</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn118</td><td>missing_ad</td><td>30</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn118</td><td>silence</td><td>46</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn118</td><td>black</td><td>174</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn118</td><td>silence</td><td>268</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn119</td><td>freeze</td><td>44</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn119</td><td>stall</td><td>90</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn119</td><td>black</td><td>184</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn119</td><td>missing_ad</td><td>210</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn120</td><td>freeze</td><td>24</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn120</td><td>missing_ad</td><td>90</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn120</td><td>stall</td><td>196</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn120</td><td>black</td><td>244</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn121</td><td>stall</td><td>56</td><td>4 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>6</td><td>primary path down (no new segments)</td></tr>
+<tr><td>scn121</td><td>black</td><td>142</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn121</td><td>freeze</td><td>170</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn121</td><td>freeze</td><td>250</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn122</td><td>black</td><td>10</td><td>2 s</td><td>switch_to_backup</td><td>switch_to_backup</td><td>resolved</td><td>4</td><td>primary source lost (black picture)</td></tr>
+<tr><td>scn122</td><td>freeze</td><td>68</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>encoder hung (frozen picture)</td></tr>
+<tr><td>scn122</td><td>silence</td><td>170</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn122</td><td>silence</td><td>250</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn123</td><td>missing_ad</td><td>30</td><td>4 s</td><td>escalate_to_human</td><td>escalate_to_human</td><td>escalated</td><td>2</td><td>ad trigger failed: no splice cue for a scheduled break</td></tr>
+<tr><td>scn123</td><td>silence</td><td>80</td><td>2 s</td><td>restart_encoder</td><td>restart_encoder</td><td>resolved</td><td>4</td><td>audio encoder hung (silence)</td></tr>
+<tr><td>scn123</td><td>stall</td><td>120</td><td>4 s</td><td>switch_to_backup, escalate_to_human</td><td>switch_to_backup, escalate_to_human</td><td>escalated</td><td>20</td><td>stall persists after switch_to_backup</td></tr>
+<tr><td>scn123</td><td>black</td><td>156</td><td>2 s</td><td>switch_to_backup, escalate_to_human</td><td>switch_to_backup, escalate_to_human</td><td>escalated</td><td>40</td><td>black persists after switch_to_backup</td></tr>
+</table></body></html>

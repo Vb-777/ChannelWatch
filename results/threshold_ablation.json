@@ -1,0 +1,86 @@
+{
+ "tuned": {
+  "black": {
+   "flags": [
+    "black"
+   ],
+   "correct": true
+  },
+  "freeze": {
+   "flags": [
+    "freeze"
+   ],
+   "correct": true
+  },
+  "silence": {
+   "flags": [
+    "silence"
+   ],
+   "correct": true
+  },
+  "normal": {
+   "flags": [],
+   "correct": true
+  },
+  "dark_scene": {
+   "flags": [],
+   "correct": true
+  },
+  "quiet_audio": {
+   "flags": [],
+   "correct": true
+  },
+  "ticker_slide": {
+   "flags": [],
+   "correct": true
+  },
+  "fade": {
+   "flags": [],
+   "correct": true
+  }
+ },
+ "naive": {
+  "black": {
+   "flags": [
+    "black"
+   ],
+   "correct": true
+  },
+  "freeze": {
+   "flags": [
+    "freeze"
+   ],
+   "correct": true
+  },
+  "silence": {
+   "flags": [
+    "silence"
+   ],
+   "correct": true
+  },
+  "normal": {
+   "flags": [],
+   "correct": true
+  },
+  "dark_scene": {
+   "flags": [],
+   "correct": true
+  },
+  "quiet_audio": {
+   "flags": [
+    "silence"
+   ],
+   "correct": false
+  },
+  "ticker_slide": {
+   "flags": [],
+   "correct": true
+  },
+  "fade": {
+   "flags": [
+    "black"
+   ],
+   "correct": false
+  }
+ }
+}

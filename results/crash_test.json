@@ -1,0 +1,57 @@
+{
+ "kills": 2,
+ "segments_produced": 87,
+ "segments_analysed": 87,
+ "missed": [],
+ "analysed_twice": [],
+ "gap_spans": [],
+ "faults": [
+  [
+   "missing_ad",
+   30.0
+  ],
+  [
+   "silence",
+   68.0
+  ],
+  [
+   "freeze",
+   96.0
+  ],
+  [
+   "stall",
+   134.0
+  ]
+ ],
+ "faults_detected": 4,
+ "incidents": [
+  {
+   "id": "ch1-missing_ad-000030",
+   "kind": "missing_ad",
+   "status": "escalated",
+   "report": true
+  },
+  {
+   "id": "ch1-silence-000068",
+   "kind": "silence",
+   "status": "resolved",
+   "report": true
+  },
+  {
+   "id": "ch1-freeze-000096",
+   "kind": "freeze",
+   "status": "resolved",
+   "report": true
+  },
+  {
+   "id": "ch1-stall-000134",
+   "kind": "stall",
+   "status": "resolved",
+   "report": true
+  }
+ ],
+ "actions": 4,
+ "duplicate_actions": 0,
+ "pages": 1,
+ "duplicate_pages": 0
+}
